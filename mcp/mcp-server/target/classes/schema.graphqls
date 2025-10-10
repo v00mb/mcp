@@ -1,0 +1,40 @@
+type Query {
+    # Authors
+    authors: [Author!]!
+    author(id: ID!): Author
+    searchAuthors(name: String!): [Author!]!
+
+    # Books
+    books: [Book!]!
+    book(id: ID!): Book
+    searchBooks(title: String!): [Book!]!
+    booksByAuthor(authorId: ID!): [Book!]!
+}
+
+type Mutation {
+    # Authors
+    createAuthor(name: String!): Author!
+    updateAuthor(id: ID!, name: String!): Author!
+    deleteAuthor(id: ID!): Boolean!
+
+    # Books
+    createBook(title: String!, authorIds: [ID!]!): Book!
+    updateBook(id: ID!, title: String!): Book!
+    deleteBook(id: ID!): Boolean!
+
+    # Relations
+    addAuthorToBook(bookId: ID!, authorId: ID!): Book!
+    removeAuthorFromBook(bookId: ID!, authorId: ID!): Book!
+}
+
+type Author {
+    id: ID!
+    name: String!
+    books: [Book!]!
+}
+
+type Book {
+    id: ID!
+    title: String!
+    authors: [Author!]!
+}
